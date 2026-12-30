@@ -1,0 +1,24 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# next.js
+/.next/
+/out/
+
+# vercel
+/.vercel
+
+# local database & uploaded files
+/data/*.db
+/data/*.db-wal
+/data/*.db-shm
+/data/uploads/
+
+# env & logs
+.env*
+!.env.example
+.DS_Store
+*.log
+npm-debug.log*

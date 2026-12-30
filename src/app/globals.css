@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+:root {
+  --font-scale: 1;
+}
+
+html {
+  font-size: calc(16px * var(--font-scale));
+  scroll-behavior: smooth;
+}
+
+html[data-font-scale="normal"] {
+  --font-scale: 1;
+}
+
+html[data-font-scale="large"] {
+  --font-scale: 1.16;
+}
+
+html[data-font-scale="xlarge"] {
+  --font-scale: 1.32;
+}
+
+body {
+  background-color: #f8faf9;
+  color: #0f172a;
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Official A4 print styling for Surat Pengantar & Notulen */
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm 20mm 18mm 20mm;
+  }
+
+  html,
+  body {
+    font-size: 12pt !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+}
+
+.doc-serif {
+  font-family: "Times New Roman", Times, Georgia, serif;
+}
