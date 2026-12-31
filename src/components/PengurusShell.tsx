@@ -17,6 +17,7 @@ import {
   X,
   ShieldCheck,
   History,
+  HelpCircle,
 } from "lucide-react";
 import { PengurusRoleProvider } from "./PengurusRoleContext";
 import type { PengurusRole } from "@/lib/permissions";
@@ -35,15 +36,31 @@ const NAV_ITEMS: Array<{
   icon: typeof LayoutDashboard;
   exact?: boolean;
   badge?: boolean;
-  sekretarisOnly?: boolean;
+  allowedRoles?: PengurusRole[];
 }> = [
   { href: "/pengurus", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { href: "/pengurus/warga", label: "Data Warga & KK", icon: Users },
   { href: "/pengurus/surat", label: "Layanan Surat", icon: FileText, badge: true },
   { href: "/pengurus/notulen", label: "Notulen & Kegiatan", icon: NotebookPen },
   { href: "/pengurus/keuangan", label: "Kas & Iuran", icon: Wallet },
-  { href: "/pengurus/buku-saku", label: "Buku Saku Sekretaris", icon: BookOpen },
-  { href: "/pengurus/log", label: "Log Aktivitas", icon: History, sekretarisOnly: true },
+  {
+    href: "/pengurus/buku-saku",
+    label: "Buku Saku Sekretaris",
+    icon: BookOpen,
+    allowedRoles: ["Sekretaris"],
+  },
+  {
+    href: "/pengurus/petunjuk",
+    label: "Petunjuk Penggunaan",
+    icon: HelpCircle,
+    allowedRoles: ["Ketua", "Bendahara"],
+  },
+  {
+    href: "/pengurus/log",
+    label: "Log Aktivitas",
+    icon: History,
+    allowedRoles: ["Sekretaris"],
+  },
   { href: "/pengurus/pengaturan", label: "Pengaturan RT", icon: Settings },
 ];
 
@@ -112,7 +129,9 @@ export default function PengurusShell({
       </div>
 
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
-        {NAV_ITEMS.filter((item) => !item.sekretarisOnly || role === "Sekretaris").map((item) => {
+        {NAV_ITEMS.filter(
+          (item) => !item.allowedRoles || item.allowedRoles.includes(role as PengurusRole)
+        ).map((item) => {
           const Icon = item.icon;
           const active = isActive(item.href, item.exact);
           const roleTag = getRoleTag(item.href);

@@ -364,13 +364,39 @@ export default async function PengurusDashboardPage() {
           </div>
           <div className="flex shrink-0 gap-2">
             {role === "Bendahara" ? (
-              <Link
-                href="/pengurus/keuangan"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-800"
-              >
-                <Wallet className="h-4 w-4" />
-                Buka Kas &amp; Iuran
-              </Link>
+              <>
+                <Link
+                  href="/pengurus/petunjuk"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-white px-4 py-2.5 text-sm font-bold text-emerald-900 hover:bg-emerald-50"
+                >
+                  <BookOpen className="h-4 w-4" />
+                  Petunjuk Penggunaan
+                </Link>
+                <Link
+                  href="/pengurus/keuangan"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-800"
+                >
+                  <Wallet className="h-4 w-4" />
+                  Buka Kas &amp; Iuran
+                </Link>
+              </>
+            ) : role === "Ketua" ? (
+              <>
+                <Link
+                  href="/pengurus/notulen"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-white px-4 py-2.5 text-sm font-bold text-emerald-900 hover:bg-emerald-50"
+                >
+                  <NotebookPen className="h-4 w-4" />
+                  Catat Notulen
+                </Link>
+                <Link
+                  href="/pengurus/petunjuk"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-800"
+                >
+                  <BookOpen className="h-4 w-4" />
+                  Petunjuk Penggunaan
+                </Link>
+              </>
             ) : (
               <>
                 <Link
