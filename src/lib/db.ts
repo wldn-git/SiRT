@@ -195,7 +195,7 @@ export interface AkunPengurus {
   updated_at: string;
 }
 
-const SCHEMA_VERSION = 5;
+const SCHEMA_VERSION = 6;
 
 const globalForDb = globalThis as unknown as {
   __sirtDbClient?: DbClient;
@@ -326,19 +326,19 @@ async function initSchema(db: DbClient) {
   await db.exec(`
     CREATE TABLE IF NOT EXISTS profil_rt (
       id INTEGER PRIMARY KEY CHECK (id = 1),
-      nomor_rt TEXT NOT NULL DEFAULT '004',
-      nomor_rw TEXT NOT NULL DEFAULT '002',
-      nama_lingkungan TEXT NOT NULL DEFAULT 'Perumahan Griya Asri',
-      kelurahan TEXT NOT NULL DEFAULT 'Sukasari',
-      kecamatan TEXT NOT NULL DEFAULT 'Cibadak',
-      kota TEXT NOT NULL DEFAULT 'Kota Bandung',
+      nomor_rt TEXT NOT NULL DEFAULT '03',
+      nomor_rw TEXT NOT NULL DEFAULT '05',
+      nama_lingkungan TEXT NOT NULL DEFAULT 'Perum Sinar Kompas Utama (SKU) Tambun',
+      kelurahan TEXT NOT NULL DEFAULT 'Mekarsari',
+      kecamatan TEXT NOT NULL DEFAULT 'Tambun Selatan',
+      kota TEXT NOT NULL DEFAULT 'Kabupaten Bekasi',
       provinsi TEXT NOT NULL DEFAULT 'Jawa Barat',
-      kode_pos TEXT NOT NULL DEFAULT '40123',
+      kode_pos TEXT NOT NULL DEFAULT '17150',
       nama_ketua_rt TEXT NOT NULL DEFAULT 'Bpk. H. Suryono',
-      nama_sekretaris TEXT NOT NULL DEFAULT 'Sdr. Andi Pratama',
+      nama_sekretaris TEXT NOT NULL DEFAULT 'Wildan Maradona',
       nama_bendahara TEXT NOT NULL DEFAULT 'Ibu Hj. Aminah',
       nama_ketua_rw TEXT NOT NULL DEFAULT 'Bpk. Drs. Hendra Wijaya',
-      wa_sekretaris TEXT NOT NULL DEFAULT '6281234567890',
+      wa_sekretaris TEXT NOT NULL DEFAULT '6281321733988',
       wa_ketua TEXT NOT NULL DEFAULT '6281298765432',
       wa_darurat TEXT NOT NULL DEFAULT '6281122334455',
       iuran_bulanan INTEGER NOT NULL DEFAULT 35000,
@@ -539,6 +539,25 @@ async function ensurePengumumanGambarColumn(db: DbClient) {
   }
 }
 
+async function upgradeLegacyDummyProfil(db: DbClient) {
+  await db.run(
+    `UPDATE profil_rt SET
+      nomor_rt = '03',
+      nomor_rw = '05',
+      nama_lingkungan = 'Perum Sinar Kompas Utama (SKU) Tambun',
+      kelurahan = 'Mekarsari',
+      kecamatan = 'Tambun Selatan',
+      kota = 'Kabupaten Bekasi',
+      provinsi = 'Jawa Barat',
+      kode_pos = '17150',
+      nama_sekretaris = 'Wildan Maradona',
+      wa_sekretaris = '6281321733988'
+     WHERE id = 1
+       AND nama_lingkungan = 'Perumahan Griya Asri'
+       AND nama_sekretaris = 'Sdr. Andi Pratama'`
+  );
+}
+
 async function seedIfEmpty(db: DbClient) {
   const existing = await db.get("SELECT id FROM profil_rt WHERE id = 1");
   if (existing) return;
@@ -552,9 +571,9 @@ async function seedIfEmpty(db: DbClient) {
       id, nomor_rt, nomor_rw, nama_lingkungan, kelurahan, kecamatan, kota, provinsi, kode_pos,
       nama_ketua_rt, nama_sekretaris, nama_bendahara, nama_ketua_rw,
       wa_sekretaris, wa_ketua, wa_darurat, iuran_bulanan, password_pengurus
-    ) VALUES (1, '004', '002', 'Perumahan Griya Asri', 'Sukasari', 'Cibadak', 'Kota Bandung', 'Jawa Barat', '40123',
-      'Bpk. H. Suryono', 'Sdr. Andi Pratama', 'Ibu Hj. Aminah', 'Bpk. Drs. Hendra Wijaya',
-      '6281234567890', '6281298765432', '6281122334455', 35000, ?)`,
+    ) VALUES (1, '03', '05', 'Perum Sinar Kompas Utama (SKU) Tambun', 'Mekarsari', 'Tambun Selatan', 'Kabupaten Bekasi', 'Jawa Barat', '17150',
+      'Bpk. H. Suryono', 'Wildan Maradona', 'Ibu Hj. Aminah', 'Bpk. Drs. Hendra Wijaya',
+      '6281321733988', '6281298765432', '6281122334455', 35000, ?)`,
     defaultHash
   );
 
@@ -584,7 +603,7 @@ async function seedIfEmpty(db: DbClient) {
   const kk2 = await insertKK("3273010101010002", "Sutrisno", "Jl. Melati No. 04", "04", "Tetap", "Tinggal sendiri — mohon sering disapa & dipantau kesehatan");
   const kk3 = await insertKK("3273010101010003", "Hj. Aminah", "Jl. Melati No. 07", "07", "Tetap", "Bendahara RT — kader Posyandu Lansia");
   const kk4 = await insertKK("3273010101010004", "Bambang Hermawan", "Jl. Kenanga No. 02", "02", "Tetap", "Merawat ibu lansia di rumah");
-  const kk5 = await insertKK("3273010101010005", "Andi Pratama", "Jl. Kenanga No. 09", "09", "Kontrak", "Sekretaris RT baru — layanan digital warga");
+  const kk5 = await insertKK("3273010101010005", "Wildan Maradona", "Jl. Kenanga No. 09", "09", "Tetap", "Sekretaris RT — layanan digital warga");
 
   const insertWargaSql = `
     INSERT INTO warga (
@@ -609,14 +628,14 @@ async function seedIfEmpty(db: DbClient) {
   await db.run(insertWargaSql, kk4, "3273015402650003", "Dian Kusuma", "P", "Bandung", "1965-02-14", "Islam", "Ibu Rumah Tangga", "Kawin", "Istri", "081566778800", "Lansia Mandiri", "", today);
   await db.run(insertWargaSql, kk4, "3273014207420001", "Kartini", "P", "Tasikmalaya", "1942-07-02", "Islam", "Tidak Bekerja", "Cerai Mati", "Orang Tua", "", "Lansia Butuh Pendampingan", "Bambang (Anak) - 081566778899", today);
 
-  await db.run(insertWargaSql, kk5, "3273011906960004", "Andi Pratama", "L", "Bandung", "1996-06-19", "Islam", "Teknisi", "Kawin", "Kepala Keluarga", "081234567890", "", "", today);
+  await db.run(insertWargaSql, kk5, "3273011906960004", "Wildan Maradona", "L", "Bekasi", "1996-06-19", "Islam", "Teknisi", "Kawin", "Kepala Keluarga", "081321733988", "", "", today);
   await db.run(insertWargaSql, kk5, "3273016203980005", "Nadia Putri", "P", "Sumedang", "1998-03-22", "Islam", "Guru Honorer", "Kawin", "Istri", "081234567891", "", "", today);
 
   await db.run(
     `INSERT INTO mutasi_warga (warga_id, nama_warga, nik, jenis_mutasi, tanggal_mutasi, keterangan, created_at)
-     VALUES (?, ?, ?, 'Masuk', ?, 'Warga baru kontrak di Jl. Kenanga No. 09, sudah menyerahkan fotokopi KK & KTP.', ?)`,
+     VALUES (?, ?, ?, 'Masuk', ?, 'Warga baru di Jl. Kenanga No. 09, sudah menyerahkan fotokopi KK & KTP.', ?)`,
     null,
-    "Andi Pratama & Nadia Putri",
+    "Wildan Maradona & Nadia Putri",
     "3273011906960004",
     today,
     today
@@ -632,7 +651,7 @@ async function seedIfEmpty(db: DbClient) {
 
   await db.run(
     insertSuratSql,
-    `001/SP-RT004/RW002/XII/${new Date().getFullYear()}`,
+    `001/SP-RT003/RW005/XII/${new Date().getFullYear()}`,
     w1,
     "3273011205520001",
     "H. Suryono",
@@ -640,7 +659,7 @@ async function seedIfEmpty(db: DbClient) {
     "Laki-laki",
     "Islam",
     "Pensiunan PNS",
-    "Jl. Melati No. 01, RT 004 / RW 002",
+    "Jl. Melati No. 01, RT 03 / RW 05",
     "081298765432",
     "Surat Keterangan Domisili",
     "Untuk keperluan administrasi bank pensiun Taspen.",
@@ -660,7 +679,7 @@ async function seedIfEmpty(db: DbClient) {
     "Laki-laki",
     "Islam",
     "Pensiunan",
-    "Jl. Melati No. 04, RT 004 / RW 002",
+    "Jl. Melati No. 04, RT 03 / RW 05",
     "081399887766",
     "Pengantar Berobat / Rujukan BPJS / Bansos",
     "Mohon dibantu diantar ke rumah ya Pak Sekretaris, saya kurang kuat jalan jauh.",
@@ -674,9 +693,9 @@ async function seedIfEmpty(db: DbClient) {
     INSERT INTO arsip_surat (kategori, nomor_surat, tanggal_surat, pengirim_tujuan, perihal, ringkasan, created_at)
     VALUES (?, ?, ?, ?, ?, ?, ?)
   `;
-  await db.run(insertArsipSql, "Masuk", "440/128/PKM-SKS/2026", today, "Puskesmas Sukasari", "Jadwal Posyandu Lansia & Cek Tensi Gratis", "Pemberitahuan pelaksanaan pemeriksaan tensi, gula darah, dan senam lansia ringan di Balai RW.", today);
-  await db.run(insertArsipSql, "Masuk", "005/087/Kel-SKS/2026", today, "Kelurahan Sukasari", "Pemutakhiran Data Kependudukan & Lansia", "Dimohon setiap RT menyerahkan rekap jumlah KK, warga tetap/kontrak, serta daftar lansia tinggal sendiri.", today);
-  await db.run(insertArsipSql, "Keluar", `001/SP-RT004/RW002/XII/${new Date().getFullYear()}`, today, "H. Suryono", "Surat Keterangan Domisili", "Untuk keperluan administrasi bank pensiun Taspen.", today);
+  await db.run(insertArsipSql, "Masuk", "440/128/PKM-MKS/2026", today, "Puskesmas Mekarsari", "Jadwal Posyandu Lansia & Cek Tensi Gratis", "Pemberitahuan pelaksanaan pemeriksaan tensi, gula darah, dan senam lansia ringan di Balai RW.", today);
+  await db.run(insertArsipSql, "Masuk", "005/087/Kel-MKS/2026", today, "Kelurahan Mekarsari", "Pemutakhiran Data Kependudukan & Lansia", "Dimohon setiap RT menyerahkan rekap jumlah KK, warga tetap/kontrak, serta daftar lansia tinggal sendiri.", today);
+  await db.run(insertArsipSql, "Keluar", `001/SP-RT003/RW005/XII/${new Date().getFullYear()}`, today, "H. Suryono", "Surat Keterangan Domisili", "Untuk keperluan administrasi bank pensiun Taspen.", today);
 
   await db.run(
     `INSERT INTO notulen_rapat (
@@ -687,10 +706,10 @@ async function seedIfEmpty(db: DbClient) {
     today,
     "19.30 - 21.00 WIB",
     "Rumah Bpk. H. Suryono (Jl. Melati No. 01)",
-    "Bpk. H. Suryono (Ketua RT 004)",
+    "Bpk. H. Suryono (Ketua RT 03)",
     14,
     "1. Perkenalan Sekretaris RT baru\n2. Pendataan ulang warga lansia tinggal sendiri\n3. Kemudahan layanan surat pengantar antar-rumah\n4. Transparansi kas & iuran bulanan",
-    "Sebagian besar warga RT 004 sudah berusia di atas 60 tahun dan kurang terbiasa memakai aplikasi yang rumit. Disepakati bahwa portal warga harus tanpa login, berhuruf besar, dan selalu menyediakan tombol WhatsApp langsung ke Sekretaris. Untuk warga sepuh yang kesulitan jalan, surat pengantar akan dibantu diantar langsung.",
+    "Sebagian besar warga RT 03 sudah berusia di atas 60 tahun dan kurang terbiasa memakai aplikasi yang rumit. Disepakati bahwa portal warga harus tanpa login, berhuruf besar, dan selalu menyediakan tombol WhatsApp langsung ke Sekretaris. Untuk warga sepuh yang kesulitan jalan, surat pengantar akan dibantu diantar langsung.",
     "1. Mengaktifkan web portal SiRT ramah lansia.\n2. Mendata nomor HP anak/keluarga darurat setiap warga lansia.\n3. Mengadakan Posyandu Lansia rutin setiap tanggal 10 pagi.\n4. Menetapkan iuran kas bulanan tetap Rp 35.000/KK.",
     "- Sekretaris RT melengkapi buku induk warga & kontak darurat dalam 2 minggu.\n- Bendahara melaporkan saldo kas tiap akhir bulan di grup WA dan portal warga.\n- Ketua RT berkoordinasi dengan Puskesmas untuk jadwal cek kesehatan lansia.",
     today
@@ -700,8 +719,8 @@ async function seedIfEmpty(db: DbClient) {
     INSERT INTO pengumuman_kegiatan (judul, kategori, tanggal_kegiatan, waktu, lokasi, isi, penting, aktif, gambar_url, created_at)
     VALUES (?, ?, ?, ?, ?, ?, ?, 1, '', ?)
   `;
-  await db.run(insertPengumumanSql, "Posyandu Lansia & Cek Tensi / Gula Darah Gratis", "Posyandu Lansia", today, "08.00 - 11.00 WIB", "Balai RW 002 (Sebelah Mushola)", "Mengundang seluruh Bapak dan Ibu warga RT 004 untuk pemeriksaan kesehatan rutin gratis bersama petugas Puskesmas Sukasari. Tersedia teh hangat dan bubur kacang hijau. Jangan lupa membawa KTP / kartu BPJS.", 1, today);
-  await db.run(insertPengumumanSql, "Layanan Surat Pengantar Antar ke Rumah Khusus Warga Sepuh", "Pengumuman", today, "Senin - Minggu", "Lingkungan RT 004", "Bagi Bapak/Ibu lansia yang membutuhkan surat pengantar RT namun kesulitan berjalan atau bepergian, cukup kirim permintaan di halaman ini atau klik tombol WhatsApp Sekretaris. Pengurus siap membantu mengantarkan surat ke rumah.", 1, today);
+  await db.run(insertPengumumanSql, "Posyandu Lansia & Cek Tensi / Gula Darah Gratis", "Posyandu Lansia", today, "08.00 - 11.00 WIB", "Balai RW 05 (Sebelah Mushola)", "Mengundang seluruh Bapak dan Ibu warga RT 03 untuk pemeriksaan kesehatan rutin gratis bersama petugas Puskesmas Mekarsari. Tersedia teh hangat dan bubur kacang hijau. Jangan lupa membawa KTP / kartu BPJS.", 1, today);
+  await db.run(insertPengumumanSql, "Layanan Surat Pengantar Antar ke Rumah Khusus Warga Sepuh", "Pengumuman", today, "Senin - Minggu", "Lingkungan RT 03 / RW 05", "Bagi Bapak/Ibu lansia yang membutuhkan surat pengantar RT namun kesulitan berjalan atau bepergian, cukup kirim permintaan di halaman ini atau klik tombol WhatsApp Sekretaris. Pengurus siap membantu mengantarkan surat ke rumah.", 1, today);
   await db.run(insertPengumumanSql, "Kerja Bakti Ringan & Bersih Saluran Air", "Kerja Bakti", today, "07.00 - 09.00 WIB", "Sepanjang Jl. Melati & Jl. Kenanga", "Mengajak warga yang sehat dan berkesempatan untuk gotong royong ringan membersihkan daun kering dan selokan. Bapak/Ibu sepuh cukup mendukung doa atau hadir santai di pos kumpul.", 0, today);
 
   const insertKasSql = `
@@ -730,6 +749,7 @@ async function initializeDb(): Promise<DbClient> {
   const client = isTursoMode() ? createTursoAdapter() : createLocalSqliteAdapter();
   await initSchema(client);
   await seedIfEmpty(client);
+  await upgradeLegacyDummyProfil(client);
   await ensureAkunPengurus(client);
   await ensurePengumumanGambarColumn(client);
   globalForDb.__sirtDbClient = client;

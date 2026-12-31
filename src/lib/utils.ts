@@ -75,8 +75,8 @@ export function generateNomorSurat(
   date: Date = new Date()
 ): string {
   const num = String(urutan).padStart(3, "0");
-  const rtClean = String(rt || "004").padStart(3, "0");
-  const rwClean = String(rw || "002").padStart(3, "0");
+  const rtClean = String(rt || "03").padStart(3, "0");
+  const rwClean = String(rw || "05").padStart(3, "0");
   const roman = BULAN_ROMAWI[date.getMonth()] || "I";
   const year = date.getFullYear();
   return `${num}/SP-RT${rtClean}/RW${rwClean}/${roman}/${year}`;

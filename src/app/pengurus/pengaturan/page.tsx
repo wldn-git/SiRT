@@ -9,8 +9,8 @@ import { PERMISSIONS, type PengurusRole } from "@/lib/permissions";
 export default function PengaturanPage() {
   const ctxRole = usePengurusRole();
   const [form, setForm] = useState({
-    nomor_rt: "004",
-    nomor_rw: "002",
+    nomor_rt: "03",
+    nomor_rw: "05",
     nama_lingkungan: "",
     kelurahan: "",
     kecamatan: "",

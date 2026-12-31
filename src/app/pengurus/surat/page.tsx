@@ -357,7 +357,7 @@ export default function SuratPage() {
                   agama: w.agama || "Islam",
                   pekerjaan: w.pekerjaan || "",
                   alamat: w.alamat
-                    ? `${w.alamat}, RT ${profil?.nomor_rt || "004"} / RW ${profil?.nomor_rw || "002"}`
+                    ? `${w.alamat}, RT ${profil?.nomor_rt || "03"} / RW ${profil?.nomor_rw || "05"}`
                     : "",
                   no_wa: w.no_wa || "",
                 });

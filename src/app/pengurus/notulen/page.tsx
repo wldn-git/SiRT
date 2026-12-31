@@ -240,7 +240,7 @@ export default function NotulenKegiatanPage() {
   async function copyBroadcastWa(p: PengumumanKegiatan) {
     const text = `Assalamualaikum Warahmatullahi Wabarakatuh / Salam Sejahtera.
 
-*${p.kategori.toUpperCase()} — RT ${profil?.nomor_rt || "004"} / RW ${profil?.nomor_rw || "002"}*
+*${p.kategori.toUpperCase()} — RT ${profil?.nomor_rt || "03"} / RW ${profil?.nomor_rw || "05"}*
 *${p.judul}*
 
 📅 Tanggal : ${formatTanggalIndo(p.tanggal_kegiatan)}
@@ -250,7 +250,7 @@ export default function NotulenKegiatanPage() {
 ${p.isi}
 
 Terima kasih atas perhatian Bapak/Ibu warga sekalian.
-_Pengurus RT ${profil?.nomor_rt || "004"} / RW ${profil?.nomor_rw || "002"}_`;
+_Pengurus RT ${profil?.nomor_rt || "03"} / RW ${profil?.nomor_rw || "05"}_`;
     await navigator.clipboard.writeText(text);
     setCopiedId(p.id);
     flash("Teks broadcast WhatsApp disalin! Tinggal paste ke grup warga.");
@@ -349,7 +349,7 @@ _Pengurus RT ${profil?.nomor_rt || "004"} / RW ${profil?.nomor_rw || "002"}_`;
                 className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
               />
               <input
-                placeholder="Lokasi (mis. Balai RW 002)"
+                placeholder="Lokasi (mis. Balai RW 05)"
                 value={pForm.lokasi}
                 onChange={(e) => setPForm({ ...pForm, lokasi: e.target.value })}
                 className="rounded-xl border border-slate-300 px-3 py-2 text-sm sm:col-span-2"

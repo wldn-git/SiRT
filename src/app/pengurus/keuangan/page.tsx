@@ -292,7 +292,7 @@ export default function KeuanganPage() {
                         <a
                           href={buildWhatsAppUrl(
                             item.no_wa_kontak,
-                            `Assalamualaikum Bapak/Ibu ${item.kepala_keluarga}, mohon izin mengingatkan dengan hormat terkait iuran kas bulanan RT ${profil?.nomor_rt || "004"}/${profil?.nomor_rw || "002"} periode ${formatPeriodeIndo(periode)} sebesar ${formatRupiah(item.nominal)}. Apabila sudah dititipkan, mohon abaikan pesan ini. Terima kasih.`
+                            `Assalamualaikum Bapak/Ibu ${item.kepala_keluarga}, mohon izin mengingatkan dengan hormat terkait iuran kas bulanan RT ${profil?.nomor_rt || "03"}/${profil?.nomor_rw || "05"} periode ${formatPeriodeIndo(periode)} sebesar ${formatRupiah(item.nominal)}. Apabila sudah dititipkan, mohon abaikan pesan ini. Terima kasih.`
                           )}
                           target="_blank"
                           rel="noopener noreferrer"

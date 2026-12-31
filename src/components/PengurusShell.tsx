@@ -74,11 +74,18 @@ export default function PengurusShell({
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
 
   async function handleLogout() {
-    await fetch("/api/auth/logout", { method: "POST" });
-    router.push("/login");
-    router.refresh();
+    if (loggingOut) return;
+    setLoggingOut(true);
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+      router.push("/login");
+      router.refresh();
+    } finally {
+      setLoggingOut(false);
+    }
   }
 
   function isActive(href: string, exact?: boolean) {
@@ -184,10 +191,11 @@ export default function PengurusShell({
         <button
           type="button"
           onClick={handleLogout}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-rose-600/90 px-3 py-2 text-xs font-bold text-white hover:bg-rose-700"
+          disabled={loggingOut}
+          className="group flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-rose-600/90 px-3 py-2.5 text-xs font-bold text-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-rose-500 hover:shadow-lg hover:shadow-rose-950/50 hover:ring-2 hover:ring-rose-300/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300 active:translate-y-0 active:scale-[0.97] active:bg-rose-700 disabled:cursor-wait disabled:opacity-70"
         >
-          <LogOut className="h-3.5 w-3.5" />
-          Keluar
+          <LogOut className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
+          <span>{loggingOut ? "Keluar..." : "Keluar"}</span>
         </button>
       </div>
     </div>

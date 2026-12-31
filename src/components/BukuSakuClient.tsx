@@ -50,10 +50,13 @@ export default function BukuSakuClient() {
 
   function fillTemplate(text: string) {
     return text
-      .replaceAll("{RT}", `RT ${profil?.nomor_rt || "004"}`)
-      .replaceAll("{RW}", `RW ${profil?.nomor_rw || "002"}`)
-      .replaceAll("{LINGKUNGAN}", profil?.nama_lingkungan || "Perumahan Griya Asri")
-      .replaceAll("{SEKRETARIS}", profil?.nama_sekretaris || "Sekretaris RT");
+      .replaceAll("{RT}", `RT ${profil?.nomor_rt || "03"}`)
+      .replaceAll("{RW}", `RW ${profil?.nomor_rw || "05"}`)
+      .replaceAll(
+        "{LINGKUNGAN}",
+        profil?.nama_lingkungan || "Perum Sinar Kompas Utama (SKU) Tambun"
+      )
+      .replaceAll("{SEKRETARIS}", profil?.nama_sekretaris || "Wildan Maradona");
   }
 
   async function copyTemplate(id: string, isi: string) {
@@ -210,7 +213,7 @@ export default function BukuSakuClient() {
               Aplikasi otomatis membuat format nomor seperti ini setiap kali Anda menyetujui surat:
             </p>
             <div className="mt-4 rounded-xl bg-slate-900 p-4 text-center font-mono text-lg font-extrabold tracking-wide text-emerald-300">
-              001 / SP-RT{profil?.nomor_rt || "004"} / RW{profil?.nomor_rw || "002"} / XII / 2026
+              001 / SP-RT{profil?.nomor_rt || "03"} / RW{profil?.nomor_rw || "05"} / XII / 2026
             </div>
             <div className="mt-4 grid grid-cols-2 gap-2 text-xs sm:grid-cols-5">
               {[

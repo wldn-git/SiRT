@@ -28,6 +28,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+button:not(:disabled) {
+  cursor: pointer;
+}
+
 /* Official A4 print styling for Surat Pengantar & Notulen */
 @media print {
   @page {
