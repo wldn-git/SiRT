@@ -71,17 +71,28 @@ export default async function CetakSuratPage({
 
       <div className="print-sheet doc-serif mx-auto mt-6 max-w-[210mm] rounded-lg border border-slate-300 bg-white px-[20mm] py-[18mm] text-[12pt] leading-relaxed text-black shadow-lg">
         {/* KOP SURAT RESMI RT */}
-        <div className="border-b-[3px] border-double border-black pb-3 text-center">
-          <div className="text-[13pt] font-bold uppercase tracking-wide">
-            Rukun Tetangga {profil.nomor_rt} / Rukun Warga {profil.nomor_rw}
+        <div className="grid grid-cols-[22mm_1fr_22mm] items-center gap-2 border-b-[3px] border-double border-black pb-3">
+          <div className="flex items-center justify-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo-kab-bekasi.png"
+              alt="Logo Kabupaten Bekasi"
+              className="h-[21mm] w-auto object-contain"
+            />
           </div>
-          <div className="text-[12pt] font-bold uppercase">
-            {profil.nama_lingkungan}
+          <div className="text-center">
+            <div className="text-[13pt] font-bold uppercase tracking-wide">
+              Rukun Tetangga {profil.nomor_rt} / Rukun Warga {profil.nomor_rw}
+            </div>
+            <div className="text-[12pt] font-bold uppercase">
+              {profil.nama_lingkungan}
+            </div>
+            <div className="text-[10.5pt]">
+              Kelurahan {profil.kelurahan}, Kecamatan {profil.kecamatan},{" "}
+              {profil.kota}, {profil.provinsi} {profil.kode_pos}
+            </div>
           </div>
-          <div className="text-[10.5pt]">
-            Kelurahan {profil.kelurahan}, Kecamatan {profil.kecamatan},{" "}
-            {profil.kota}, {profil.provinsi} {profil.kode_pos}
-          </div>
+          <div aria-hidden="true" />
         </div>
 
         {/* JUDUL & NOMOR */}
@@ -114,7 +125,6 @@ export default async function CetakSuratPage({
               ["Pekerjaan", surat.pekerjaan || "-"],
               ["Alamat", surat.alamat || `RT ${profil.nomor_rt} / RW ${profil.nomor_rw}`],
               ["Keperluan", surat.jenis_keperluan],
-              ["Keterangan", surat.keterangan_tambahan || "-"],
             ].map(([label, val]) => (
               <tr key={label}>
                 <td className="w-[52mm] py-1 align-top">{label}</td>

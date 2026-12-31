@@ -35,17 +35,28 @@ export default async function CetakNotulenPage({
       <PrintToolbar backHref="/pengurus/notulen" />
 
       <div className="print-sheet doc-serif mx-auto mt-6 max-w-[210mm] rounded-lg border border-slate-300 bg-white px-[20mm] py-[18mm] text-[11.5pt] leading-relaxed text-black shadow-lg">
-        <div className="border-b-[3px] border-double border-black pb-3 text-center">
-          <div className="text-[13pt] font-bold uppercase tracking-wide">
-            Rukun Tetangga {profil.nomor_rt} / Rukun Warga {profil.nomor_rw}
+        <div className="grid grid-cols-[22mm_1fr_22mm] items-center gap-2 border-b-[3px] border-double border-black pb-3">
+          <div className="flex items-center justify-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo-kab-bekasi.png"
+              alt="Logo Kabupaten Bekasi"
+              className="h-[21mm] w-auto object-contain"
+            />
           </div>
-          <div className="text-[11.5pt] font-bold uppercase">
-            {profil.nama_lingkungan}
+          <div className="text-center">
+            <div className="text-[13pt] font-bold uppercase tracking-wide">
+              Rukun Tetangga {profil.nomor_rt} / Rukun Warga {profil.nomor_rw}
+            </div>
+            <div className="text-[11.5pt] font-bold uppercase">
+              {profil.nama_lingkungan}
+            </div>
+            <div className="text-[10.5pt]">
+              Kelurahan {profil.kelurahan}, Kecamatan {profil.kecamatan},{" "}
+              {profil.kota}
+            </div>
           </div>
-          <div className="text-[10.5pt]">
-            Kelurahan {profil.kelurahan}, Kecamatan {profil.kecamatan},{" "}
-            {profil.kota}
-          </div>
+          <div aria-hidden="true" />
         </div>
 
         <div className="mt-6 text-center">
